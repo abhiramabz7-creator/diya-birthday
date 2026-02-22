@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday Diya ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+  margin:0;
+  font-family: 'Segoe UI', sans-serif;
+  text-align:center;
+  background: linear-gradient(45deg,#ff758c,#ff7eb3);
+  color:white;
+  overflow-x:hidden;
+}
+
+.container {
+  padding:20px;
+}
+
+.hidden { display:none; }
+
+button {
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:white;
+  color:#ff4d6d;
+  font-weight:bold;
+  margin:10px;
+  cursor:pointer;
+}
+
+input {
+  padding:10px;
+  border-radius:20px;
+  border:none;
+  text-align:center;
+}
+
+.quiz-box {
+  background: rgba(255,255,255,0.2);
+  padding:20px;
+  border-radius:20px;
+  margin-top:20px;
+}
+
+.slideshow img {
+  width:250px;
+  border-radius:20px;
+  margin-top:20px;
+}
+
+.letter {
+  background: rgba(255,255,255,0.2);
+  padding:20px;
+  border-radius:20px;
+  margin-top:20px;
+}
+
+canvas {
+  position:fixed;
+  top:0;
+  left:0;
+  pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="container">
+
+<h1>🎉 Happy Birthday My Princess Diya 👑</h1>
+<p>Every moment with you is magical ❤️</p>
+
+<h3>🔐 Enter Secret Password (Your DOB)</h3>
+<input type="password" id="password" placeholder="DDMMYYYY or DD-MM-YYYY">
+<br>
+<button onclick="checkPassword()">Unlock Surprise</button>
+
+<div id="surprise" class="hidden">
+
+<h2>💖 Our Love Quiz 💖</h2>
+
+<div class="quiz-box">
+<p>1. Where did we first talk for hours?</p>
+<button onclick="next1()">Instagram</button>
+<button onclick="next1()">College</button>
+</div>
+
+<div id="q2" class="quiz-box hidden">
+<p>2. Who fell in love first?</p>
+<button onclick="next2()">Me</button>
+<button onclick="next2()">You</button>
+</div>
+
+<div id="q3" class="quiz-box hidden">
+<p>3. Our dream place together?</p>
+<button onclick="final()">Maldives</button>
+<button onclick="final()">Goa</button>
+</div>
+
+<div id="finalMessage" class="hidden">
+<h2>💍 You Are My Forever Diya 💍</h2>
+<p>I promise to stand with you in every situation ❤️<br>
+Happy Birthday My Love 🎂</p>
+</div>
+
+<h2>📸 Our Beautiful Memories</h2>
+<div class="slideshow">
+<img id="slide" src="photo1.jpg">
+</div>
+
+<h2>💌 A Letter For You</h2>
+<div class="letter">
+<p>Diya, you are the best thing that ever happened to me.  
+You are my happiness, my peace, my future ❤️  
+I love you more than words can express.</p>
+</div>
+
+</div>
+</div>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// PASSWORD CHECK
+function checkPassword() {
+  var pass = document.getElementById("password").value;
+
+  if(pass === "23022005" || pass === "23-02-2005") {
+    document.getElementById("surprise").classList.remove("hidden");
+    document.getElementById("music").play();
+    startConfetti();
+  } else {
+    alert("Wrong password baby 😜 Try again!");
+  }
+}
+
+// QUIZ FLOW
+function next1(){ document.getElementById("q2").classList.remove("hidden"); }
+function next2(){ document.getElementById("q3").classList.remove("hidden"); }
+function final(){ document.getElementById("finalMessage").classList.remove("hidden"); }
+
+// SLIDESHOW
+var images = [
+  "photo1.jpg",
+  "photo2.jpg",
+  "photo3.jpg"
+];
+
+var i = 0;
+setInterval(function(){
+  i = (i+1)%images.length;
+  document.getElementById("slide").src = images[i];
+},3000);
+
+// CONFETTI
+function startConfetti(){
+  var canvas = document.getElementById("confetti");
+  var ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  for(let i=0;i<150;i++){
+    ctx.fillStyle="white";
+    ctx.fillRect(Math.random()*canvas.width,Math.random()*canvas.height,5,5);
+  }
+}
+
+</script>
+
+</body>
+</html>
